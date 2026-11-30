@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#101827" name="theme-color"/>
+  <title>
+   Dummy Data Generator Kediri
+  </title>
+  <style>
+    
+   :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--text:#eef4ff;--muted:#9aabc4;--line:#293a54;--accent:#65d6b3;--accent2:#a5f0d9;--input:#0c1728}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:30px 15px;background:radial-gradient(ellipse at top,#1a2c43 0,var(--bg) 58%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{width:min(800px,100%);margin:auto}header{text-align:center;margin-bottom:25px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.2em}h1{margin:7px 0;font-size:clamp(27px,5vw,38px);letter-spacing:-.04em}header p,.hint{color:var(--muted)}header p{margin:0}.stack{display:grid;gap:16px}.card{background:linear-gradient(145deg,rgba(23,36,58,.98),rgba(17,28,46,.98));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 36px #0003}.card-head{display:flex;align-items:center;gap:12px;margin-bottom:15px}.num{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border-radius:11px;background:#65d6b322;color:var(--accent);font-weight:800}h2{margin:0;font-size:17px}.hint{font-size:12px;margin:2px 0 0}.result-row{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid var(--line);background:#070f1b73;border-radius:12px;min-height:54px;margin-top:12px}.result{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:650}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#c7d4e8}input,select{width:100%;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid #344963;background:var(--input);color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #65d6b31c}.help{font-size:11px;color:var(--muted);margin-top:-2px}.buttons{display:flex;gap:9px;margin-top:12px}.buttons button{flex:1}button{border:0;border-radius:10px;cursor:pointer;font:inherit;font-weight:700;transition:filter .12s,transform .12s}button:active{transform:scale(.985)}button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.copy{padding:9px 12px;color:var(--text);background:#263851;border:1px solid #3b506d;font-size:12px;flex:0 0 auto}.generate{padding:12px 16px;background:var(--accent);color:#082319}.secondary{padding:11px 14px;background:#263851;color:var(--text);border:1px solid #3b506d}.notice{margin-top:17px;padding:13px 15px;border-radius:12px;border:1px solid #34465f;color:var(--muted);font-size:12px;background:#111c2ea6}.status{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}.status.error{color:#ff9b9b;font-weight:700}.invalid{border-color:#ff7777!important;box-shadow:0 0 0 2px #ff777733!important}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--accent2);color:#09251c;border-radius:999px;padding:10px 16px;font-weight:800;font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.section-label{margin:16px 0 9px;font-size:12px;color:var(--accent);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:540px){body{padding:22px 11px}.card{padding:15px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.result-row{align-items:flex-start}.copy{padding:8px 10px}.buttons{flex-direction:column}}
+  .result:empty::before {
+  content: attr(data-placeholder);
+  color: #9aabc4;
+  font-weight: 400;
+}
+</style>
+ </head>
+ <body>
+  <main class="wrap">
+   <header>
+    <div class="eyebrow">
+     PGS ADDRESS GENERATOR
+    </div>
+    <h1>
+     Address Generator
+    </h1>
+    <p>
+     HR. Bukhari No. 2591 dan Muslim No. 1029
+    </p>
+    <p>
+     أَنْفِقِي وَلَا تُحْصِي فَيُحْصِيَ اللَّهُ عَلَيْكِ
+    </p>
+    <p>
+     "Berinfaklah (Bersedakahlah) dan jangan menghitung-hitung, niscaya Allah juga akan memperhitungkan pemberian-Nya kepadamu."
+    </p>
+   </header>
+   <section class="stack">
+    <article class="card">
+     <div class="card-head">
+      <div class="num">
+       04
+      </div>
+      <div>
+       <h2>
+        Generate Global
+       </h2>
+      </div>
+     </div>
+     <div class="result-row">
+    <div class="result" id="globalResult"
+         data-placeholder="Klik Generate Global"
+         style="white-space:pre-line"></div>
+
+    <button class="copy" data-copy="globalResult">
+        Copy Semua
+    </button>
+</div>
+
+<div id="globalQrContainer"
+     style="display:none; text-align:center; margin-top:20px;">
+
+    <p style="font-weight:bold;">QR Code Data</p>
+
+    <div id="globalQr"
+         style="display:inline-block; padding:10px; background:white;">
+    </div>
+
+    <p style="font-size:12px; color:#888;">
+        Scan untuk melihat Nama, Nomor HP, dan Address
+    </p>
+</div>
+     <button class="generate" id="generateGlobal" style="width:100%;margin-top:12px">
+      ↻ Generate Global
+     </button>
+    </article>
+    <article class="card">
+     <div class="card-head">
+      <div class="num">
+       02
+      </div>
+      <div>
+       <h2>
+        Generator Alamat
+       </h2>
+       <p class="hint">
+        Jalan, gang, nomor rumah, RT/RW, dan wilayah acak
+       </p>
+      </div>
+     </div>
+     <div class="section-label">
+      Pengaturan wilayah
+     </div>
+     <div class="field-grid">
+      <div class="field">
+       <label for="region">
+        Kabupaten / Kota
+       </label>
+       <select id="region">
+        <option value="3506">
+         Kabupaten Kediri
+        </option>
+        <option value="3571">
+         Kota Kediri
+        </option>
+       </select>
+      </div>
+      <div class="field">
+       <label for="district">
+        Kecamatan
+       </label>
+       <select id="district">
+       </select>
+      </div>
+      <div class="field">
+       <label for="village">
+        Desa / Kelurahan
+       </label>
+       <select id="village">
+        <option value="">
+         Pilih kecamatan dahulu
+        </option>
+       </select>
+       <div class="help">
+        Daftar desa/kelurahan mengikuti wilayah administratif. Jika daftar online gagal dimuat, isi manual di bawah.
+       </div>
+      </div>
+      <div class="field">
+       <label for="hamlet">
+        Dusun (opsional)
+       </label>
+       <input id="hamlet" placeholder="Contoh: Dusun Manyaran"/>
+       <div class="help">
+        Opsional. Isi manual; daftar dusun tidak tersedia seragam untuk seluruh desa/kelurahan.
+       </div>
+      </div>
+     </div>
+     <div class="field-grid" style="margin-top:13px">
+      <div class="field">
+       <label for="manualVillage">
+        Desa/kelurahan manual (opsional)
+       </label>
+       <input id="manualVillage" placeholder="Isi jika tidak ada di daftar"/>
+      </div>
+      <div class="field">
+       <label for="postal">
+        Kode pos
+       </label>
+       <input id="postal" placeholder="Contoh: 64111, 64112"/>
+       <div class="help">
+        Opsional. Satu kotak saja. Jika lebih dari satu, pisahkan dengan koma.
+       </div>
+      </div>
+     </div>
+     <div class="section-label">
+      Pengaturan alamat acak
+     </div>
+     <div class="field-grid">
+      <div class="field">
+       <label for="customName">
+        Nama tambahan dalam kurung
+       </label>
+       <input id="customName" placeholder="Contoh: GOESS IRUELL atau GUS IRUL" value=""/>
+       <div class="help">
+        Kosongkan jika tidak ingin menambahkan nama. Opsional. Contoh hanya petunjuk, bukan isi otomatis.
+       </div>
+      </div>
+      <div class="field">
+       <label for="codeList">
+        Daftar kode/keterangan dalam kurung
+       </label>
+       <input id="codeList" placeholder="Contoh: TIMUR POS, TIMUR RABOK, ETAN RABOK" value=""/>
+       <div class="help">
+        Opsional. Contoh hanya petunjuk. Jika memasukkan banyak kode, pisahkan dengan koma.
+       </div>
+      </div>
+      <div class="field full">
+       <label>
+        Nama jalan dan gang
+       </label>
+       <div class="help">
+        Daftar nama jalan dan gang sudah ditetapkan di dalam sistem, dibuat bervariasi, dan dipilih secara acak setiap kali alamat dibuat.
+       </div>
+      </div>
+     </div>
+     <div class="result-row">
+      <div aria-live="polite" class="result" id="addressResult">
+       Atur wilayah lalu klik Generate Alamat
+      </div>
+      <button class="copy" data-copy="addressResult">
+       Copy
+      </button>
+     </div>
+     <div class="buttons">
+      <button class="generate" id="generateAddress">
+       ↻ Generate Alamat
+      </button>
+      <button class="secondary" id="randomDistrict">
+       Acak Kecamatan &amp; Desa
+      </button>
+     </div>
+     <div aria-live="polite" class="status" id="regionStatus">
+      Memuat daftar wilayah...
+     </div>
+    </article>
+    <article class="card">
+     <div class="card-head">
+      <div class="num">
+       01
+      </div>
+      <div>
+       <h2>
+        Generator Nama
+       </h2>
+       <p class="hint">
+        Satu nama acak, tepat tiga kata
+       </p>
+      </div>
+     </div>
+     <div class="result-row">
+      <div aria-live="polite" class="result" id="nameResult">
+       Klik Generate Nama
+      </div>
+      <button class="copy" data-copy="nameResult">
+       Copy
+      </button>
+     </div>
+     <button class="generate" id="generateName" style="width:100%;margin-top:12px">
+      ↻ Generate Nama
+     </button>
+    </article>
+    <article class="card">
+     <div class="card-head">
+      <div class="num">
+       03
+      </div>
+      <div>
+       <h2>
+        Generator Nomor Telepon
+       </h2>
+       <p class="hint">
+        Nomor dummy bermasker, bukan nomor yang dapat dihubungi
+       </p>
+      </div>
+     </div>
+     <div class="result-row">
+      <div aria-live="polite" class="result" id="phoneResult">
+       Klik Generate Nomor
+      </div>
+      <button class="copy" data-copy="phoneResult">
+       Copy
+      </button>
+     </div>
+     <button class="generate" id="generatePhone" style="width:100%;margin-top:12px">
+      ↻ Generate Nomor
+     </button>
+    </article>
+   </section>
+   <div class="notice">
+    <b>
+     Catatan data:
+    </b>
+    Nama, jalan, gang, nomor rumah, dan RT/RW diacak untuk simulasi. Daftar kecamatan dan kelurahan Kota Kediri dimasukkan dari data administrasi pemerintah; daftar desa Kabupaten Kediri dimuat dari layanan data wilayah saat tersedia. Dusun tidak memiliki daftar resmi terpadu yang mudah diverifikasi untuk semua wilayah, jadi kolom dusun disediakan untuk diisi sendiri. Data ini fiktif dan bukan alamat untuk keperluan verifikasi identitas.
+   </div>
+  </main>
+  <div class="toast" id="toast" role="status">
+   Berhasil disalin
+  </div>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+   const firstNames=["Aditya","Ahmad","Aji","Alif","Andika","Ardi","Bagas","Bima","Daffa","Damar","Dimas","Fajar","Farhan","Galih","Hafiz","Ilham","Iqbal","Joko","Raka","Rangga","Rizky","Rizal","Surya","Tegar","Wahyu","Yoga","Yusuf","Abimanyu","Bayu","Cahya","Dhani","Eko","Fauzan","Gilang","Kukuh","Naufal","Pradana","Reza","Satria","Wiratama"];
+const middleNames=["Arya","Baskara","Cakra","Daniswara","Dwi","Erlangga","Firmansyah","Guntur","Haryo","Jatmiko","Kusuma","Mahendra","Nugraha","Pamungkas","Prakoso","Pratama","Rafif","Ramadhan","Saputra","Setiawan","Wicaksono","Wijaya","Wirawan","Yudhistira","Ananta","Atmaja","Darmawan","Kurniawan","Pangestu","Wibowo"];
+const lastNames=["Pratama","Nugraha","Saputra","Wijaya","Setiawan","Permana","Kusuma","Firmansyah","Ramadhan","Maulana","Wicaksono","Hidayat","Kurniawan","Pangestu","Prakoso","Mahendra","Santoso","Putra","Ardiansyah","Pamungkas","Wibowo","Suryanto","Hermawan","Fauzi","Susanto","Wardana","Purnomo","Utama","Adinata","Sanjaya"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const csv=s=>s.split(",").map(x=>x.trim()).filter(Boolean);
+const sessionNames=new Set();
+function generateName(){let value="";for(let i=0;i<200;i++){const p=[pick(firstNames),pick(middleNames),pick(lastNames)];if(new Set(p).size===3){value=p.join(" ");if(!sessionNames.has(value))break;}}if(!value||sessionNames.has(value))value=[pick(firstNames),pick(middleNames),pick(lastNames)].join(" ");sessionNames.add(value);document.getElementById("nameResult").textContent=value;return value;}
+document.getElementById("generateName").onclick=generateName;
+
+// Daftar administratif Kota Kediri (3 kecamatan, 46 kelurahan).
+const cityData={
+ "Kecamatan Kota":["Banjaran","Balowerti","Dandangan","Jagalan","Kaliombo","Kampung Dalem","Kemasan","Manisrenggo","Ngadirejo","Ngronggo","Pakelan","Pocanan","Rejomulyo","Ringin Anom","Semampir","Setono Gedong","Setono Pande"],
+ "Kecamatan Mojoroto":["Bujel","Banjarmelati","Bandar Kidul","Bandar Lor","Campurejo","Dermo","Gayam","Lirboyo","Mrican","Mojoroto","Ngampel","Pojok","Sukorame","Tamanan"],
+ "Kecamatan Pesantren":["Bangsal","Banaran","Bawang","Betet","Blabak","Burengan","Jamsaren","Ketami","Ngletih","Pakunden","Pesantren","Singonegaran","Tempurejo","Tinalan","Tosaren"]
+};
+const countyDistricts=["Banyakan","Badas","Gampengrejo","Grogol","Gurah","Kandangan","Kandat","Kayen Kidul","Kepung","Kras","Kunjang","Mojo","Ngadiluwih","Ngancar","Ngasem","Pagu","Papar","Pare","Plemahan","Plosoklaten","Puncu","Purwoasri","Ringinrejo","Semen","Tarokan","Wates"];
+const region=document.getElementById("region"),district=document.getElementById("district"),village=document.getElementById("village"),statusEl=document.getElementById("regionStatus");
+let districtRecords=[];
+function setOptions(el,items,placeholder){el.innerHTML="";const first=document.createElement("option");first.value="";first.textContent=placeholder;el.append(first);items.forEach(item=>{const o=document.createElement("option");o.value=item.value??item;o.textContent=item.label??item;el.append(o);});}
+function loadDistricts(){
+ const isCity=region.value==="3571";
+ const items=isCity?Object.keys(cityData):countyDistricts;
+ setOptions(district,items.map(x=>({value:x,label:x})),"Pilih kecamatan");
+ setOptions(village,[],"Pilih kecamatan dahulu");
+ statusEl.textContent=isCity?"Daftar kecamatan Kota Kediri siap.":"Daftar kecamatan Kabupaten Kediri siap; desa dimuat saat kecamatan dipilih.";
+}
+async function loadVillages(){
+ const d=district.value; if(!d){setOptions(village,[],"Pilih kecamatan dahulu");return;}
+ if(region.value==="3571"){
+  setOptions(village,cityData[d].map(x=>({value:x,label:x})),"Pilih kelurahan");
+  statusEl.textContent=`${cityData[d].length} kelurahan tersedia untuk ${d}.`;
+  return;
+ }
+ statusEl.textContent="Mengambil daftar desa dari layanan data wilayah...";
+ setOptions(village,[],"Sedang memuat...");
+ try{
+  if(!districtRecords.length){
+   const r=await fetch("https://www.emsifa.com/api-wilayah-indonesia/api/districts/3506.json");
+   if(!r.ok)throw new Error("Gagal memuat kecamatan");
+   districtRecords=await r.json();
+  }
+  const found=districtRecords.find(x=>x.name.toLowerCase().replace(/^kecamatan\\s*/,"")===d.toLowerCase());
+  if(!found)throw new Error("Kode kecamatan tidak ditemukan");
+  const r=await fetch(`https://www.emsifa.com/api-wilayah-indonesia/api/villages/${found.id}.json`);
+  if(!r.ok)throw new Error("Gagal memuat desa");
+  const rows=await r.json();
+  setOptions(village,rows.map(x=>({value:x.name.replace(/^Desa\\s*/i,""),label:x.name.replace(/^(Desa|Kelurahan)\\s*/i,"")})),"Pilih desa");
+  statusEl.textContent=`${rows.length} desa/kelurahan dimuat untuk Kecamatan ${d}.`;
+ }catch(e){
+  setOptions(village,[],"Daftar tidak tersedia — isi manual");
+  statusEl.textContent="Daftar desa online tidak berhasil dimuat. Isi kolom Desa/kelurahan manual.";
+ }
+}
+region.addEventListener("change",loadDistricts);
+district.addEventListener("change",loadVillages);
+loadDistricts();
+
+document.getElementById("randomDistrict").onclick=()=>{
+ district.selectedIndex=rand(1,district.options.length-1);
+ loadVillages().then(()=>{if(village.options.length>1)village.selectedIndex=rand(1,village.options.length-1);});
+};
+// Daftar jalan dan gang bersifat paten di aplikasi; pengguna tidak perlu mengisinya.
+const fixedStreetNames = [
+ "Jalan Singhasari","Jalan Airlangga","Jalan Kertanegara","Jalan Jayabaya","Jalan Kahuripan",
+ "Jalan Majapahit","Jalan Daha","Jalan Panjalu","Jalan Tribhuwana","Jalan Gajah Mada",
+ "Jalan Ranggawuni","Jalan Ken Arok","Jalan Mpu Sindok","Jalan Kameswara","Jalan Kertajaya",
+ "Jalan Jenggala","Jalan Kediri","Jalan Wilis","Jalan Kelud","Jalan Brawijaya",
+ "Jalan Dewi Kilisuci","Jalan Sri Aji Joyoboyo","Jalan Tunggul Ametung","Jalan Dandang Gendis",
+ "Jalan Manggala","Jalan Pamenang","Jalan Waringin","Jalan Candi Tegowangi","Jalan Surowono",
+ "Jalan Simpang Daha","Jalan Panji","Jalan Arya Wiraraja","Jalan Mataram","Jalan Suryaningrat",
+ "Jalan Kencana Wungu","Jalan Amerta","Jalan Cakrawala","Jalan Taman Sari","Jalan Puspa",
+ "Jalan Sumberjati","Jalan Nusa Indah","Jalan Melati","Jalan Kenanga","Jalan Mawar",
+ "Jalan Teratai","Jalan Anggrek","Jalan Cempaka","Jalan Wijaya Kusuma","Jalan Flamboyan"
+];
+const fixedGangNames = [
+ "Gang Candi Penataran","Gang Panji Laras","Gang Watu Gilang","Gang Taman Wilis","Gang Puspa Daha",
+ "Gang Pamenang","Gang Sumberawan","Gang Jayengrana","Gang Candrakirana","Gang Kertajaya",
+ "Gang Waringin Kencana","Gang Pusaka Kahuripan","Gang Brawijaya","Gang Jenggala","Gang Amerta",
+ "Gang Candra Kirana","Gang Giri Kedaton","Gang Puncak Wilis","Gang Taman Daha","Gang Sari Panji",
+ "Gang Kencana","Gang Sekartaji","Gang Dewi Kilisuci","Gang Arum Dalu","Gang Puspa Kencana",
+ "Gang Sido Mukti","Gang Sido Rukun","Gang Tirtayasa","Gang Manggala","Gang Cakra Buana",
+ "Gang Watu Ulo","Gang Sumber Rejeki","Gang Taman Sari","Gang Puspa Arum","Gang Sumber Asri",
+ "Gang Kenanga","Gang Melati","Gang Mawar","Gang Cempaka","Gang Teratai",
+ "Gang Nusa Indah","Gang Wijaya Kusuma","Gang Padi Makmur","Gang Mulyo Asri","Gang Rukun Sentosa",
+ "Gang Sumber Makmur","Gang Tegal Arum","Gang Sari Mulyo","Gang Karya Bakti","Gang Bumi Asri"
+];
+function generateAddress() {
+  const streets = fixedStreetNames;
+  const gangs = fixedGangNames;
+  const codes = csv(document.getElementById("codeList").value);
+  const custom = document.getElementById("customName").value.trim();
+  const districtName = district.value;
+  const villageName =
+    document.getElementById("manualVillage").value.trim() || village.value;
+
+  // Kecamatan dan desa/kelurahan wajib diisi.
+  if (!districtName) {
+    showAddressWarning("Kecamatan belum dipilih. Silakan pilih kecamatan terlebih dahulu.", district);
+    return null;
+  }
+
+  if (!villageName) {
+    showAddressWarning(
+      "Desa/kelurahan belum dipilih atau diisi. Silakan lengkapi salah satunya.",
+      document.getElementById("manualVillage")
+    );
+    return null;
+  }
+
+  clearAddressWarning();
+
+  const hamlet = document.getElementById("hamlet").value.trim();
+  const postal = csv(document.getElementById("postal").value);
+  const chosenPostal = postal.length ? ` Kode Pos ${pick(postal)},` : "";
+  const code = codes.length ? pick(codes) : "";
+  const inside = [custom, code].filter(Boolean);
+
+  if (inside.length && Math.random() < 0.5) {
+    inside.reverse();
+  }
+
+  const bracket = inside.length ? ` (${inside.join(" ")})` : "";
+
+  const parts = [
+    pick(streets),
+    pick(gangs),
+    `No. ${rand(101, 999)}`,
+    `RT ${rand(101, 999)} RW ${rand(101, 999)}`,
+    hamlet
+      ? hamlet.startsWith("Dusun ")
+        ? hamlet
+        : `Dusun ${hamlet}`
+      : "",
+    villageName.startsWith("Desa ") || villageName.startsWith("Kelurahan ")
+      ? villageName
+      : `${region.value === "3506" ? "Desa" : "Kelurahan"} ${villageName}`,
+    `Kecamatan ${districtName}`,
+    region.value === "3506" ? "Kabupaten Kediri" : "Kota Kediri",
+    "Jawa Timur"
+  ].filter(Boolean);
+
+  const address =
+    parts.slice(0, 4).join(", ") +
+    ", " +
+    parts.slice(4).join(", ") +
+    "," +
+    chosenPostal +
+    bracket;
+
+  const finalAddress = address
+    .replace(/,\s*,/g, ",")
+    .replace(/,\s*$/, "");
+
+  document.getElementById("addressResult").textContent = finalAddress;
+  return finalAddress;
+}
+
+function showAddressWarning(message, field) {
+  statusEl.textContent = `⚠ ${message}`;
+  statusEl.classList.add("error");
+
+  document.querySelectorAll("#district, #village, #manualVillage").forEach((el) => {
+    el.classList.remove("invalid");
+  });
+
+  if (field) {
+    field.classList.add("invalid");
+    field.focus();
+  }
+}
+
+function clearAddressWarning() {
+  statusEl.classList.remove("error");
+  statusEl.textContent = "Data wilayah siap.";
+  document.querySelectorAll("#district, #village, #manualVillage").forEach((el) => {
+    el.classList.remove("invalid");
+  });
+}
+document.getElementById("generateAddress").onclick=generateAddress;
+document.getElementById("generatePhone").onclick = () => {
+    const prefixes = [
+        "0812", "0813", "0821", "0822", "0852",
+        "0857", "0858", "0811", "0815", "0816",
+        "0877", "0878", "0881", "0882", "0895",
+        "0896", "0897", "0898", "0899"
+    ];
+
+    const prefix = prefixes[rand(0, prefixes.length - 1)];
+    const middle = rand(1000, 9999);
+    const last = rand(1000, 9999);
+
+    document.getElementById("phoneResult").textContent =
+        `${prefix}-${middle}-${last}`;
+};
+document.getElementById("generateGlobal").onclick = () => {
+  const districtName = district.value;
+  const villageName =
+    document.getElementById("manualVillage").value.trim() || village.value;
+
+  // Validasi dilakukan sebelum nama atau nomor dibuat agar tidak ada hasil setengah jadi.
+  if (!districtName) {
+    showAddressWarning(
+      "Kecamatan belum dipilih. Silakan pilih kecamatan terlebih dahulu.",
+      district
+    );
+    return;
+  }
+
+  if (!villageName) {
+    showAddressWarning(
+      "Desa/kelurahan belum dipilih atau diisi. Silakan lengkapi salah satunya.",
+      document.getElementById("manualVillage")
+    );
+    return;
+  }
+
+  const address = generateAddress();
+  if (!address) return;
+
+  const name = generateName();
+  const prefixes = [
+  "0812", "0813", "0821", "0822", "0852",
+  "0857", "0858", "0811", "0815", "0816",
+  "0817", "0818", "0819", "0856", "0859",
+  "0877", "0878", "0881", "0882", "0889",
+  "0895", "0896", "0897", "0898", "0899"
+];
+
+const prefix = prefixes[rand(0, prefixes.length - 1)];
+const middle = String(rand(1000, 9999));
+const last = String(rand(1000, 9999));
+
+const phone = `${prefix}-${middle}-${last}`;
+
+
+   document.getElementById("phoneResult").textContent = phone;
+
+  const globalText = `${name}\n${phone}\n${address}`;
+
+  document.getElementById("globalResult").textContent = globalText;
+
+  // Membuat QR Code
+  const qrContainer = document.getElementById("globalQrContainer");
+  const qrElement = document.getElementById("globalQr");
+
+  qrElement.innerHTML = "";
+  qrContainer.style.display = "block";
+
+  if (typeof QRCode !== "undefined") {
+    new QRCode(qrElement, {
+      text: `Nama: ${name}\nNomor HP: ${phone}\nAddress: ${address}`,
+      width: 200,
+      height: 200,
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  } else {
+    qrElement.textContent = "QR Code gagal dimuat. Periksa koneksi internet.";
+  }
+};
+
+
+let toastTimer;
+document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("click",async()=>{
+ const value=document.getElementById(btn.dataset.copy).textContent.trim();
+ if(!value||value.startsWith("Klik ")||value.startsWith("Atur "))return;
+ try{await navigator.clipboard.writeText(value);}catch(e){const t=document.createElement("textarea");t.value=value;document.body.append(t);t.select();document.execCommand("copy");t.remove();}
+ const toast=document.getElementById("toast");toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),1500);
+}));
+
+  </script>
+ </body>
+</html>
